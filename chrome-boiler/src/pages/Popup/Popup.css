@@ -1,0 +1,280 @@
+.popup-root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-height: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--background);
+}
+
+.popup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popup-section + .popup-section {
+  margin-top: 4px;
+}
+
+.popup-section-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.popup-empty {
+  margin: 0;
+  padding: 14px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-align: center;
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+}
+
+.popup-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.popup-summary-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup-summary-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.popup-summary-card {
+  margin: 0;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.popup-summary-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popup-summary-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup-summary-meta {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.popup-summary-url {
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup-summary-preview {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  max-height: 4.5em;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.popup-summary-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.popup-mini-btn {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--foreground);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.popup-mini-btn:hover {
+  background: color-mix(in srgb, var(--foreground) 4%, var(--card));
+  border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.popup-mini-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.popup-mini-delete {
+  color: var(--muted-foreground);
+  border-color: var(--border);
+}
+
+.popup-mini-delete:hover {
+  background: color-mix(in srgb, #dc2626 6%, var(--card));
+  border-color: color-mix(in srgb, #dc2626 25%, transparent);
+  color: #b91c1c;
+}
+
+.popup-field-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.popup-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  font-size: 13px;
+  box-sizing: border-box;
+  background: var(--card);
+  color: var(--foreground);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.popup-input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+
+.popup-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--background) 100%, transparent),
+    0 0 0 4px var(--ring);
+}
+
+.popup-row {
+  display: flex;
+  gap: 8px;
+}
+
+.popup-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.popup-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.popup-btn-primary {
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.popup-btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.popup-btn-secondary {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.popup-btn-secondary:hover {
+  background: color-mix(in srgb, var(--foreground) 5%, var(--card));
+  border-color: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+
+.popup-status {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.popup-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+.popup-toggle {
+  width: 100%;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: background 0.15s ease;
+}
+
+.popup-toggle:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.popup-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.popup-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
